@@ -36,3 +36,22 @@ export const apiPrivateRouter = hc<PrivateRouteApp>(
         },
     },
 );
+
+export async function checkIp(ip: string) {
+    try {
+        const apiRes = await apiPrivateRouter.check_ip.$post({
+            json: {
+                ip,
+            },
+        });
+
+        if (apiRes.ok) {
+            const body = await apiRes.json();
+            return body;
+        }
+    } catch (err) {
+        defaultLogger.error(`Failed request API fetch_ip: `, err);
+    }
+
+    return undefined;
+}
