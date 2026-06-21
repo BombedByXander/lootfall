@@ -42,7 +42,7 @@ export class PieTimer {
         this.labelText.anchor.set(0.5, 0.5);
         this.labelText.style = {
             fontFamily: "Roboto Condensed, Arial, sans-serif",
-            fontWeight: "100",
+            fontWeight: "400",
             fontSize: fontWidth,
             align: "center",
             fill: 0xffffff,

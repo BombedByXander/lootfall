@@ -25,7 +25,7 @@
     "@types/node": "~22.12.0",
     "concurrently": "^10.0.3",
     "dprint": "^0.54.0",
-    "oxlint": "^1.69.0",
+    "oxlint": "^1.70.0",
     "typescript": "^6.0.3"
   },
   "dependencies": {
@@ -34,9 +34,12 @@
     "tsx": "4.21.0"
   },
   "workspaces": [
-    "client",
-    "server",
-    "shared"
+    "server/",
+    "shared/",
+    "client/",
+    "bot/",
+    "tests/",
+    "!**dist/**"
   ],
   "packageManager": "pnpm@11.8.0"
 }

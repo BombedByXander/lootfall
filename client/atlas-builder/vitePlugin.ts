@@ -66,6 +66,7 @@ export function atlasBuilderPlugin(): Plugin[] {
             apply: "build",
 
             async buildStart() {
+                if (this.environment.name === "ssr") return;
                 await buildAtlases();
 
                 // reset cached json

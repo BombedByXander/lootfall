@@ -737,7 +737,7 @@ export class Application {
                 method: "POST",
                 body: JSON.stringify(matchArgs),
                 headers: {
-                    "Content-Type": "application/json; charset=utf-8",
+                    "Content-Type": "application/json;charset=utf-8",
                 },
                 credentials: proxy.anyLoginSupported() ? "same-origin" : "omit",
                 signal: AbortSignal.timeout(10 * 1000),
@@ -941,8 +941,6 @@ function onPageLoad() {
     App.tryLoad();
 }
 
-document.addEventListener("DOMContentLoaded", onPageLoad);
-window.addEventListener("load", onPageLoad);
 window.addEventListener("unload", (_e) => {
     App.onUnload();
 });
@@ -1009,3 +1007,5 @@ window.onerror = function(msg, url, lineNo, columnNo, error) {
         errorLogManager.logWindowOnError(errObj);
     }
 };
+
+onPageLoad();

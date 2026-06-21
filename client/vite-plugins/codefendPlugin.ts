@@ -25,6 +25,7 @@ export function codefendPlugin(): Plugin {
     return {
         name: "codefend-plugin",
         renderChunk(code) {
+            if (this.environment.name === "ssr") return;
             return codefend.obfuscate(
                 code,
                 {

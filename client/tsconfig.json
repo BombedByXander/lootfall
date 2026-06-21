@@ -1,18 +1,22 @@
 {
   "$schema": "https://www.schemastore.org/tsconfig.json",
-  "extends": "../tsconfig.base.json",
+  "extends": ["../tsconfig.base.json", "./.svelte-kit/tsconfig.json"],
   "compilerOptions": {
     "lib": ["DOM", "ESNext"],
-    "paths": {
-      "@/sdk.ts": ["./src/sdk/sdk-manager.ts"]
-    }
+    "types": ["svelte", "vite/client"]
   },
   "include": [
     "./src/**/*.ts",
     "./src/**/*.js",
+    "./src/**/*.svelte",
     "../shared/",
+    "./global.d.ts",
+
+    ".svelte-kit/ambient.d.ts",
+    ".svelte-kit/non-ambient.d.ts",
+    ".svelte-kit/types/**/$types.d.ts",
     "./atlas-builder/**/*.ts",
     "./building-editor/**/*.ts",
-    "./global.d.ts"
+    "vite.config.ts"
   ]
 }
