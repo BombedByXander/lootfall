@@ -12,7 +12,7 @@
     import { helpers } from "$lib/modules/helpers.svelte.ts";
     import { Localization } from "$lib/modules/Localization.svelte.ts";
 
-    import { SDK } from "../../sdk/sdk.ts";
+    import type { SDKManager } from "../../sdk/sdk-manager.ts";
 
     import "$lib/scss/index.scss";
 
@@ -32,7 +32,7 @@
     // This is intentionally done to prevent the leaderboard component from flashing while loading a player page.
     statsState = StatsState.Loading as StatsState;
 
-    function updateAds(isPhone: boolean): void {
+    function updateAds(isPhone: boolean, sdk: SDKManager): void {
         visibleAds.length = 0;
         hiddenAds.length = 0;
 
@@ -47,8 +47,8 @@
         for (const key of adMap.keys()) adMap.set(key, false);
         for (let i = 0; i < visibleAds.length; i++) adMap.set(visibleAds[i], true);
 
-        SDK.showNitroPlacements(visibleAds);
-        SDK.hideNitroPlacementsById([...adMap.entries()].filter(x => !x[1]).map(x => x[0]));
+        sdk.showNitroPlacements(visibleAds);
+        sdk.hideNitroPlacementsById([...adMap.entries()].filter(x => !x[1]).map(x => x[0]));
     }
 
     onMount(async () => {
@@ -56,6 +56,7 @@
         import("bootstrap/js/dist/dropdown.js");
 
         const { Device } = await import("$lib/modules/Device.svelte.ts");
+        const { SDK } = await import("../../sdk/sdk.ts");
 
         config.load(() => {
             // TODO: Finish & merge language files so we can remove this sanity check.
@@ -65,9 +66,10 @@
             statsState = helpers.getParameterByName("slug") !== "" ? StatsState.Player : StatsState.Leaderboard;
 
             const device = new Device();
+            
             SDK.ensureNitroReady()
                 .catch(() => {})
-                .finally(() => updateAds(device.mobile && !device.tablet));
+                .finally(() => updateAds(device.mobile && !device.tablet, SDK));
         });
     });
 </script>
