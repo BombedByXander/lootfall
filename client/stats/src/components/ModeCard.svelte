@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { RequestState, TeamModeToTranslationKey } from "./_statsHelpers.ts";
+    import { RequestState, TeamModeToTranslationKey } from "../helpers.ts";
 
     import { helpers } from "$lib/modules/helpers.svelte.ts";
     import { Localization } from "$lib/modules/Localization.svelte.ts";

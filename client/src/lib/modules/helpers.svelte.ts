@@ -1,7 +1,5 @@
-import { browser } from "$app/env";
-import { page } from "$app/state";
-
 import { type MapDefKey, MapDefs } from "@/shared/defs/mapDefs.ts";
+import { SvelteURLSearchParams } from "svelte/reactivity";
 
 /**
  * Helpers v2. Will eventually be used as the main one.
@@ -58,16 +56,10 @@ export const helpers = {
     /**
      * Get a querystring parameter by its name.
      * @param name The name of the parameter.
-     * @param url An optional external URL to parse, rather than the current page.
      */
-    getParameterByName<T extends string>(name: string, url?: string): T {
-        if (!browser) return "" as T;
-        if (url) {
-            const searchParams = new URLSearchParams(url || window.location.search);
-            return (searchParams.get(name) || "") as T;
-        }
-
-        return (page.url.searchParams.get(name) || "") as T;
+    getParameterByName<T extends string>(name: string): T {
+        const params = new SvelteURLSearchParams(window.location.search);
+        return (params.get(name) || "") as T;
     },
 
     /**

@@ -1,7 +1,7 @@
 <script lang="ts">
     import { onMount } from "svelte";
 
-    import { TeamModeToTranslationKey } from "./_statsHelpers.ts";
+    import { TeamModeToTranslationKey } from "../helpers.ts";
 
     import { helpers } from "$lib/modules/helpers.svelte.ts";
     import type { Localization } from "$lib/modules/Localization.svelte.ts";
@@ -203,7 +203,7 @@
                                     </td>
                                     <td>
                                         {#if player.slug}
-                                            <a href="/stats?slug={player.slug}">{player.username}</a>
+                                            <a href="/stats/?slug={player.slug}">{player.username}</a>
                                         {:else}
                                             {player.username}
                                         {/if}

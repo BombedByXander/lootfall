@@ -8,7 +8,7 @@ import { util } from "@/shared/utils/util.ts";
 import { v2 } from "@/shared/utils/v2.ts";
 
 import type { MapDefKey } from "@/shared/defs/mapDefs.ts";
-import type { Locale } from "./Localization.svelte.ts";
+import type { Locale } from "../../ui/localization.ts";
 
 type AimStyle = "locked" | "anywhere";
 
@@ -113,6 +113,8 @@ const defaultConfig = {
     touchAimLine: true,
 
     // Splash options.
+    regionSelected: false,
+    cachedBgImg: "img/main_splash.png",
     profile: null as { slug: string } | null,
     playerName: "",
     region: "na",

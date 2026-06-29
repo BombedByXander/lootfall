@@ -13,9 +13,9 @@
     }
   },
   "include": [
-    "./src/**/*.ts",
-    "./src/**/*.js",
-    "./src/**/*.svelte",
+    "./**/*.ts",
+    "./**/*.js",
+    "./**/*.svelte",
     "../shared/",
     "./global.d.ts",
 

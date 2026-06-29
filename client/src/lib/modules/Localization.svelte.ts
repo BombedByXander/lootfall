@@ -81,6 +81,9 @@ export class Localization {
                         return;
                     }
 
+                    // BECAUSE THE stats translations arent finished
+                    // soooo i can only allow certain translation files to be used!
+
                     this.translations[locale] = data!;
                     this.setLocale(locale);
                 });

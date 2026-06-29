@@ -1,7 +1,6 @@
-import adapter from "@sveltejs/adapter-static";
-import { sveltekit } from "@sveltejs/kit/vite";
-import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
-import { defineConfig, loadEnv, type ServerOptions, UserConfig } from "vite";
+import { svelte, vitePreprocess } from "@sveltejs/vite-plugin-svelte";
+import { resolve } from "node:path";
+import { defineConfig, loadEnv, type ServerOptions, type UserConfig } from "vite";
 import stripBlockPlugin from "vite-plugin-strip-block";
 import { getConfig } from "../config.ts";
 import { version } from "../package.json";
@@ -27,33 +26,14 @@ export default defineConfig(({ mode }) => {
     process.env.VITE_SPELLSYNC_PUBLIC_TOKEN = Config.secrets.SPELLSYNC_PUBLIC_TOKEN;
 
     const plugins: UserConfig["plugins"] = [
-        sveltekit({
-            adapter: adapter({
-                pages: "dist",
-                assets: "dist",
-                fallback: undefined,
-                precompress: false,
-                strict: true,
-            }),
-            alias: {
-                "@/shared": "../shared/",
-                "@/sdk.ts": viteEnv?.VITE_ENABLE_SURVEV_ADS === "true"
-                    ? "./src/sdk/sdk-manager.prod.ts"
-                    : "./src/sdk/sdk-manager.ts",
-            },
+        svelte({
             compilerOptions: {
                 // TODO: Rewrite main client to remove this.
                 warningFilter: function(warning) {
-                    return !warning.code.startsWith("a11y") || warning.filename !== "src/routes/+page.svelte";
+                    return !warning.code.startsWith("a11y") || warning.filename !== "src/App.svelte";
                 },
             },
-            files: {
-                assets: "public",
-            },
-            preprocess: vitePreprocess(),
-            version: {
-                name: GIT_VERSION,
-            },
+            preprocess: [vitePreprocess()],
         }),
         ...atlasBuilderPlugin(),
     ];
@@ -72,6 +52,8 @@ export default defineConfig(({ mode }) => {
         port: Config.vite.port,
         host: Config.vite.host,
         proxy: {
+            // this redirects /stats to /stats/
+            // because vite is cringe and does not work without trailing slashes at the end of paths 😭
             "/api": {
                 target: `http://${Config.apiServer.host}:${Config.apiServer.port}`,
                 changeOrigin: true,
@@ -90,6 +72,27 @@ export default defineConfig(({ mode }) => {
         build: {
             target: "es2022",
             chunkSizeWarningLimit: 2000,
+            rolldownOptions: {
+                input: {
+                    client: resolve(import.meta.dirname, "index.html"),
+                    stats: resolve(import.meta.dirname, "stats/index.html"),
+                    "building-editor": resolve(import.meta.dirname, "building-editor/index.html"),
+                },
+                output: {
+                    entryFileNames: "js/[hash].js",
+                    chunkFileNames: "js/[hash].js",
+                    assetFileNames: "[ext]/[hash].[ext]",
+                },
+            },
+        },
+        resolve: {
+            alias: {
+                "$lib": resolve(import.meta.dirname, "./src/lib/"),
+                "@/shared": resolve(import.meta.dirname, "../shared"),
+                "@/sdk.ts": viteEnv?.VITE_ENABLE_SURVEV_ADS === "true"
+                    ? resolve(import.meta.dirname, "./src/sdk/sdk-manager.prod.ts")
+                    : resolve(import.meta.dirname, "./src/sdk/sdk-manager.ts"),
+            },
         },
         css: {
             preprocessorOptions: {

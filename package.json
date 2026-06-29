@@ -33,5 +33,5 @@
     "hjson": "^3.2.2",
     "tsx": "4.21.0"
   },
-  "packageManager": "pnpm@11.8.0"
+  "packageManager": "pnpm@11.9.0"
 }

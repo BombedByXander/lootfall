@@ -19,18 +19,6 @@ function detectAndroid() {
     return isMobile.android.device;
 }
 
-function detectIE() {
-    const ua = window.navigator.userAgent;
-    const msie = ua.indexOf("MSIE ");
-    const trident = ua.indexOf("Trident/");
-
-    return msie > 0 || trident > 0;
-}
-
-function detectEdge() {
-    return window.navigator.userAgent.indexOf("Edge/") > 0;
-}
-
 function detectiPhoneX() {
     return (
         detectiOS()
@@ -49,9 +37,6 @@ function getOs() {
 }
 
 function getBrowser() {
-    if (detectIE()) return "ie";
-    if (detectEdge()) return "edge";
-
     return "unknown";
 }
 
@@ -116,3 +101,5 @@ export class Device {
             : this.UiLayout.Lg;
     }
 }
+
+export const device = new Device();

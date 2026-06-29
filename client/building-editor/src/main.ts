@@ -1,13 +1,16 @@
+import { mount } from "svelte";
+
+import { ConfigManager } from "$lib/modules/ConfigManager.svelte.ts";
 import { math } from "@/shared/utils/math.ts";
 import * as PIXI from "pixi.js-legacy";
-import { Ambiance } from "../../../ambiance.ts";
-import { AudioManager } from "../../../audioManager.ts";
-import { ConfigManager } from "../../../config.ts";
-import { device } from "../../../device.ts";
-import { InputHandler } from "../../../input.ts";
-import { InputBinds } from "../../../inputBinds.ts";
-import { ResourceManager } from "../../../resources.ts";
-import { Localization } from "../../../ui/localization.ts";
+import { Ambiance } from "../../src/ambiance.ts";
+import { AudioManager } from "../../src/audioManager.ts";
+import { InputHandler } from "../../src/input.ts";
+import { InputBinds } from "../../src/inputBinds.ts";
+import { device } from "../../src/lib/modules/Device.svelte.ts";
+import { ResourceManager } from "../../src/resources.ts";
+import { Localization } from "../../src/ui/localization.ts";
+import SvelteApp from "../App.svelte";
 import { EditorDisplay } from "./editorDisplay.ts";
 import { EditorUi } from "./editorUi.ts";
 
@@ -162,6 +165,7 @@ function onPageLoad() {
     App.tryLoad();
 }
 
+window.addEventListener("DOMContentLoaded", onPageLoad);
 window.addEventListener("resize", () => {
     App.onResize();
 });
@@ -176,4 +180,6 @@ window.addEventListener("onblur", () => {
     App.hasFocus = false;
 });
 
-onPageLoad();
+mount(SvelteApp, {
+    target: document.querySelector("#app")!,
+});

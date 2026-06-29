@@ -55,9 +55,9 @@
             rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
         >
-        %sveltekit.head%
     </head>
     <body>
-        <div style="display: contents">%sveltekit.body%</div>
+        <div id="app" style="display: contents;"></div>
+        <script type="module" src="./src/main.ts"></script>
     </body>
 </html>

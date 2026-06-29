@@ -1,11 +1,5 @@
 <script lang="ts">
-    import { onMount } from "svelte";
-
     import "$lib/css/editor.css";
-
-    onMount(() => {
-        import("$lib/components/building-editor/main.ts");
-    });
 </script>
 
 <div id="editor-ui"></div>

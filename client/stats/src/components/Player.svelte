@@ -3,9 +3,6 @@
     import { SvelteMap } from "svelte/reactivity";
     import { innerWidth } from "svelte/reactivity/window";
 
-    import { goto } from "$app/navigation";
-    import { page } from "$app/state";
-
     import {
         ExtraStatsTabs,
         IntervalToTranslationKey,
@@ -13,7 +10,7 @@
         StatsAds,
         TeamModeToTranslationKey,
         TypeToTranslationKey,
-    } from "./_statsHelpers.ts";
+    } from "../helpers.ts";
     import MatchCard from "./MatchCard.svelte";
     import ModeCard from "./ModeCard.svelte";
 
@@ -29,7 +26,7 @@
         UserStatsRequest,
         UserStatsResponse,
     } from "@/shared/types/stats.ts";
-    import { api } from "../../../api.ts";
+    import { api } from "../../../src/api.ts";
 
     const BREAKPOINT = 768;
 
@@ -74,7 +71,11 @@
         if (mapId !== -1) args.push(`mapId=${mapId}`);
         if (gameId !== "") args.push(`gameId=${gameId}`);
 
-        goto(args.length === 0 ? page.url.pathname : `${page.url.pathname}?${args.join("&")}`, { noScroll: true });
+        window.history.replaceState(
+            "",
+            "",
+            args.length === 0 ? window.location.pathname : `${window.location.pathname}?${args.join("&")}`,
+        );
         if (!gameIdOnly) reqState = RequestState.Loading;
     }
 

@@ -1,5 +1,6 @@
 import * as PIXI from "pixi.js-legacy";
 
+import type { ConfigManager, DebugRendererOpts } from "$lib/modules/ConfigManager.svelte.ts";
 import { MapDefs } from "@/shared/defs/mapDefs.ts";
 import { MapObjectDefs } from "@/shared/defs/register.ts";
 import { MapMsg } from "@/shared/net/mapMsg.ts";
@@ -8,23 +9,22 @@ import type { LocalDataWithDirty } from "@/shared/net/updateMsg.ts";
 import { math } from "@/shared/utils/math.ts";
 import { util } from "@/shared/utils/util.ts";
 import { v2, type Vec2 } from "@/shared/utils/v2.ts";
-import type { Ambiance } from "../../../ambiance.ts";
-import type { AudioManager } from "../../../audioManager.ts";
-import Camera from "../../../camera.ts";
-import type { ConfigManager, DebugRenderOpts } from "../../../config.ts";
-import { debugLines } from "../../../debug/debugLines.ts";
-import { device } from "../../../device.ts";
-import type { Game } from "../../../game.ts";
-import type { InputBinds } from "../../../inputBinds.ts";
-import { Map } from "../../../map.ts";
-import { DecalBarn } from "../../../objects/decal.ts";
-import { Creator } from "../../../objects/objectPool.ts";
-import { ParticleBarn } from "../../../objects/particles.ts";
-import { type Player, PlayerBarn } from "../../../objects/player.ts";
-import { SmokeBarn } from "../../../objects/smoke.ts";
-import { Renderer } from "../../../renderer.ts";
-import type { ResourceManager } from "../../../resources.ts";
-import type { UiManager2 } from "../../../ui/ui2.ts";
+import type { Ambiance } from "../../src/ambiance.ts";
+import type { AudioManager } from "../../src/audioManager.ts";
+import Camera from "../../src/camera.ts";
+import { debugLines } from "../../src/debug/debugLines.ts";
+import type { Game } from "../../src/game.ts";
+import type { InputBinds } from "../../src/inputBinds.ts";
+import { device } from "../../src/lib/modules/Device.svelte.ts";
+import { Map } from "../../src/map.ts";
+import { DecalBarn } from "../../src/objects/decal.ts";
+import { Creator } from "../../src/objects/objectPool.ts";
+import { ParticleBarn } from "../../src/objects/particles.ts";
+import { type Player, PlayerBarn } from "../../src/objects/player.ts";
+import { SmokeBarn } from "../../src/objects/smoke.ts";
+import { Renderer } from "../../src/renderer.ts";
+import type { ResourceManager } from "../../src/resources.ts";
+import type { UiManager2 } from "../../src/ui/ui2.ts";
 
 export class EditorDisplay {
     active = false;
@@ -617,7 +617,7 @@ export class EditorDisplay {
         this.render(debug);
     }
 
-    render(debug: DebugRenderOpts) {
+    render(debug: DebugRendererOpts) {
         const grassColor = this.map.mapLoaded
             ? this.map.getMapDef().biome.colors.grass
             : 0x80af49;

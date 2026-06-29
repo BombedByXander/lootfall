@@ -15,7 +15,7 @@
             bg.style.backgroundImage = `url(${bgImg})`;
         }
 
-        import("../main.ts");
+        import("./main.ts");
         if (import.meta.env.VITE_IS_DEV) import("$lib/css/dev.css");
     });
 </script>
@@ -1613,8 +1613,8 @@
             </div>
         </div>
         <div id="start-bottom-middle">
-            <a href="changelogRec" target="_blank" class="footer-after">ver {import.meta.env.VITE_GAME_VERSION}</a>
-            <a href="changelog" target="_blank" data-l10n="index-original-changelog">Original changelog</a>
+            <a href="changelogRec.html" target="_blank" class="footer-after">ver {import.meta.env.VITE_GAME_VERSION}</a>
+            <a href="changelog.html" target="_blank" data-l10n="index-original-changelog">Original changelog</a>
             <!--
                 <a href="changelog.html" target="_blank" class="footer-after">ver 0.8.82</a>
                 <a href="proxy.txt" target="_blank" data-l10n="index-proxy-sites">proxy sites</a>
@@ -1951,7 +1951,7 @@
                 -->
                 <div class="modal-divider"></div>
                 <div id="modal-hamburger-bottom">
-                    <a href="changelogRec" class="footer-after">ver %VITE_GAME_VERSION%</a>
+                    <a href="changelogRec.html" class="footer-after">ver %VITE_GAME_VERSION%</a>
                     <!--
                         <a href="changelog.html" class="footer-after">ver 0.8.82</a>
                         <a href="#" class="btn-cookie-settings footer-after">cookie settings</a>

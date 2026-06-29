@@ -1,7 +1,6 @@
 <script lang="ts">
     import slugify from "slugify";
 
-    import { goto } from "$app/navigation";
     import { ConfigManager } from "$lib/modules/ConfigManager.svelte.ts";
     import { type Locale, Locales, Localization } from "$lib/modules/Localization.svelte.ts";
 
@@ -31,7 +30,7 @@
             <div class="collapse navbar-collapse" id="stats-navbar">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" aria-current="page" href="/stats">{
+                        <a class="nav-link" aria-current="page" href="/stats/">{
                             localization.translate("index-leaderboards")
                         }</a>
                     </li>
@@ -65,7 +64,7 @@
                     <form
                         class="d-flex"
                         role="search"
-                        onsubmit={e => (e.preventDefault(), goto(`/stats?slug=${playerToSearch}`), rawPlayer = "")}
+                        onsubmit={e => (e.preventDefault(), window.location.assign(`/stats/?slug=${playerToSearch}`), rawPlayer = "")}
                     >
                         <input
                             class="form-control me-2"

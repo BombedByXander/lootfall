@@ -1,19 +1,19 @@
 import $ from "jquery";
 import { type FolderApi, Pane, type TabPageApi } from "tweakpane";
 
-import { RoleDefs } from "../../../shared/defs/gameObjects/roleDefs.ts";
-import { GameObjectDefs } from "../../../shared/defs/register.ts";
-import { EditMsg } from "../../../shared/net/editMsg.ts";
-import { math } from "../../../shared/utils/math.ts";
-import { util } from "../../../shared/utils/util.ts";
 import {
     type ConfigKey,
     type ConfigManager,
     type ConfigType,
     debugHUDConfig,
-    debugRenderConfig,
+    debugRendererConfig,
     type debugToolsConfig,
-} from "../config.ts";
+} from "$lib/modules/ConfigManager.svelte.ts";
+import { RoleDefs } from "../../../shared/defs/gameObjects/roleDefs.ts";
+import { GameObjectDefs } from "../../../shared/defs/register.ts";
+import { EditMsg } from "../../../shared/net/editMsg.ts";
+import { math } from "../../../shared/utils/math.ts";
+import { util } from "../../../shared/utils/util.ts";
 import { type InputHandler, Key } from "../input.ts";
 
 const availableLoot = GameObjectDefs.getAllTypes()
@@ -45,7 +45,7 @@ function camelCaseToText(str: string) {
 
 export class Editor {
     toolParams: typeof debugToolsConfig;
-    renderParams: typeof debugRenderConfig;
+    renderParams: typeof debugRendererConfig;
     debugHUDParams: typeof debugHUDConfig;
 
     config: ConfigManager;
@@ -315,7 +315,7 @@ export class Editor {
             }
         };
         addObject(
-            debugRenderConfig,
+            debugRendererConfig,
             this.renderParams,
             this.renderParams,
             render,

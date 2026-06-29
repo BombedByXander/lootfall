@@ -3,9 +3,6 @@
     import type { SvelteMap } from "svelte/reactivity";
     import { innerWidth } from "svelte/reactivity/window";
 
-    import { goto } from "$app/navigation";
-    import { page } from "$app/state";
-
     import {
         IntervalToTranslationKey,
         RequestState,
@@ -13,13 +10,13 @@
         type TeamModeQuery,
         TeamModeQueryToTranslationKey,
         TypeToTranslationKey,
-    } from "./_statsHelpers.ts";
+    } from "../helpers.ts";
 
     import { helpers } from "$lib/modules/helpers.svelte.ts";
     import type { Localization } from "$lib/modules/Localization.svelte";
 
     import type { LeaderboardRequest, LeaderboardResponse } from "@/shared/types/stats.ts";
-    import { api } from "../../../api.ts";
+    import { api } from "../../../src/api.ts";
 
     const BREAKPOINT = 768;
     const FACTION_MAP_ID = 3;
@@ -48,7 +45,11 @@
         if (interval !== "daily") args.push(`t=${interval}`);
         if (mapId !== defs[0].mapId) args.push(`mapId=${mapId}`);
 
-        goto(args.length === 0 ? page.url.pathname : `${page.url.pathname}?${args.join("&")}`);
+        window.history.replaceState(
+            null,
+            "",
+            args.length === 0 ? window.location.pathname : `${window.location.pathname}?${args.join("&")}`,
+        );
     }
 
     $effect(() => {
@@ -167,7 +168,7 @@
                         <td>
                             {#each entry.slugs as slug, j (j)}
                                 {#if slug !== null}
-                                    <span title={entry.usernames[j]}><a href="/stats?slug={slug}">{
+                                    <span title={entry.usernames[j]}><a href="/stats/?slug={slug}">{
                                             entry.usernames[j]
                                         }</a></span>
                                 {:else}
@@ -345,6 +346,7 @@
         background: #293121f2;
         color: white;
         padding: 4rem;
+        height: 196px;
     }
 
     .table-preview img {
