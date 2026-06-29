@@ -176,7 +176,7 @@
         <div class="col-xl-10 col-xxl-8 d-flex flex-column justify-content-end">
             <div
                 class="ad-block-top-center mb-4 mt-4"
-                class:invisible={innerWidth.current! < BREAKPOINT || !adMap.get(StatsAds.TopCenterPlayer)}
+                class:d-none={innerWidth.current! < BREAKPOINT || !adMap.get(StatsAds.TopCenterPlayer)}
             >
                 <!-- Tag ID: survevio_728x90_playerprofile -->
                 <div id="survevio_728x90_playerprofile_top"></div>
@@ -222,7 +222,7 @@
         </div>
         <div
             class="col-md-4 ad-block-top-right mt-4"
-            class:d-none={innerWidth.current! < BREAKPOINT || !adMap.get(StatsAds.TopRightPlayer)}
+            class:d-none={innerWidth.current! < 1200 || !adMap.get(StatsAds.TopRightPlayer)}
         >
             <!-- Tag ID: survevio_300x250_playerprofile_top -->
             <div id="survevio_300x250_playerprofile_top"></div>

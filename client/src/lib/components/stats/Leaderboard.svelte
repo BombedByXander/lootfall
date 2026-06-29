@@ -81,7 +81,7 @@
             <div class="col-md-8">
                 <div
                     class="ad-block-top-center mb-4"
-                    class:invisible={innerWidth.current! < BREAKPOINT || !adMap.get(StatsAds.TopCenterLB)}
+                    class:d-none={innerWidth.current! < BREAKPOINT || !adMap.get(StatsAds.TopCenterLB)}
                 >
                     <!-- Tag ID: survevio_728x90_leaderboard -->
                     <div id="survevio_728x90_leaderboard_top"></div>
@@ -140,7 +140,7 @@
             </div>
             <div
                 class="col-md-4 ad-block-top-right"
-                class:d-none={innerWidth.current! < BREAKPOINT || !adMap.get(StatsAds.TopRightLB)}
+                class:d-none={innerWidth.current! < 1200 || !adMap.get(StatsAds.TopRightLB)}
             >
                 <!-- Tag ID: survevio_300x250_leaderboard -->
                 <div id="survevio_300x250_leaderboard_top"></div>
