@@ -66,7 +66,7 @@
             statsState = helpers.getParameterByName("slug") !== "" ? StatsState.Player : StatsState.Leaderboard;
 
             const device = new Device();
-            
+
             SDK.ensureNitroReady()
                 .catch(() => {})
                 .finally(() => updateAds(device.mobile && !device.tablet, SDK));

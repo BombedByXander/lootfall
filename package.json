@@ -33,13 +33,5 @@
     "hjson": "^3.2.2",
     "tsx": "4.21.0"
   },
-  "workspaces": [
-    "server/",
-    "shared/",
-    "client/",
-    "bot/",
-    "tests/",
-    "!**dist/**"
-  ],
   "packageManager": "pnpm@11.8.0"
 }

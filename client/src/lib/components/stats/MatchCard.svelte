@@ -292,7 +292,7 @@
 
                 &:nth-child(2) {
                     align-items: flex-start;
-                    margin-left: 0.25rem;
+                    margin-left: 0.5rem;
 
                     & > span {
                         font-size: 16px;
@@ -402,7 +402,6 @@
                 background-color: #00000033;
             }
 
-
             td {
                 &:first-child {
                     color: #ffffff80;
@@ -469,7 +468,7 @@
             }
 
             &:nth-child(2) {
-                margin-left: 0 !important;
+                margin-left: 1rem !important;
 
                 & > span {
                     font-size: 20px !important;

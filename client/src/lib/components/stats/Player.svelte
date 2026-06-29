@@ -358,8 +358,10 @@
                 </div>
             </div>
             {#if summaries.length === 0}
-                <div class="ui-spinner spinner-sm">
-                    <span class="visually-hidden">Loading...</span>
+                <div class="extra-stats-preview">
+                    <img src="/img/ui/danger.svg" alt="Danger icon">
+                    <!-- TODO: Translations for this. -->
+                    <span>No recent games.</span>
                 </div>
             {:else}
                 {#each summaries as summary, i (i)}
@@ -535,6 +537,22 @@
     .extra-stats-wrapper > div:last-child > button {
         border: 1px solid black;
         border-radius: 0;
+    }
+
+    .extra-stats-preview {
+        background-color: #00000066;
+        color: white;
+        opacity: 0.75;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 4rem;
+    }
+
+    .extra-stats-preview > img {
+        width: 36px;
+        height: 36px;
     }
 
     .ad-block-bottom-center {
