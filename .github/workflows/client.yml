@@ -33,10 +33,6 @@ jobs:
       - name: Install Packages
         run: pnpm install --filter client --filter shared --filter server
 
-      - name: Typecheck Client
-        run: pnpm run typecheck
-        working-directory: ./client
-
       - name: Restore Atlas Cache
         id: cache-atlases-restore
         uses: actions/cache@v5
@@ -51,6 +47,10 @@ jobs:
         run: pnpm run build
         working-directory: ./client
         if: always()
+
+      - name: Typecheck Client
+        run: pnpm run typecheck
+        working-directory: ./client
 
       - name: Save Atlas Cache
         id: cache-atlases-save
