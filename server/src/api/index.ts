@@ -6,6 +6,10 @@ import { getCookie } from "hono/cookie";
 import { cors } from "hono/cors";
 import { HTTPException } from "hono/http-exception";
 import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
+import fs from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import pkgJson from "../../../package.json" with { type: "json" };
 import { type FindGameResponse, type SiteInfoRes, zFindGameBody } from "../../../shared/types/api.ts";
 import { Config } from "../config.ts";
@@ -31,6 +35,112 @@ export type Context = {
         session: SessionTableSelect | null;
     };
 };
+
+const isProduction = process.env.NODE_ENV === "production";
+const listenPort = Number(process.env.PORT ?? Config.apiServer.port);
+
+function getClientDistDir() {
+    const candidates = [
+        fileURLToPath(new URL("../../client/dist", import.meta.url)),
+        fileURLToPath(new URL("../../../client/dist", import.meta.url)),
+    ];
+
+    for (const candidate of candidates) {
+        if (existsSync(candidate)) {
+            return candidate;
+        }
+    }
+
+    const cwdCandidates = [
+        "client/dist",
+        "../client/dist",
+    ];
+
+    for (const candidate of cwdCandidates) {
+        const resolved = resolve(process.cwd(), candidate);
+        if (existsSync(resolved)) {
+            return resolved;
+        }
+    }
+
+    return "";
+}
+
+const clientDistDir = isProduction ? getClientDistDir() : "";
+
+function getContentType(filePath: string) {
+    const ext = filePath.slice(filePath.lastIndexOf(".") + 1).toLowerCase();
+
+    switch (ext) {
+        case "html":
+            return "text/html; charset=utf-8";
+        case "js":
+        case "mjs":
+        case "cjs":
+            return "application/javascript; charset=utf-8";
+        case "css":
+            return "text/css; charset=utf-8";
+        case "json":
+            return "application/json; charset=utf-8";
+        case "svg":
+            return "image/svg+xml";
+        case "png":
+            return "image/png";
+        case "jpg":
+        case "jpeg":
+            return "image/jpeg";
+        case "gif":
+            return "image/gif";
+        case "webp":
+            return "image/webp";
+        case "avif":
+            return "image/avif";
+        case "ico":
+            return "image/x-icon";
+        case "map":
+            return "application/json; charset=utf-8";
+        case "woff":
+            return "font/woff";
+        case "woff2":
+            return "font/woff2";
+        default:
+            return "application/octet-stream";
+    }
+}
+
+async function serveClientAsset(pathname: string) {
+    if (!clientDistDir) {
+        return null;
+    }
+
+    const normalizedPath = decodeURIComponent(pathname).replace(/^\/+/, "");
+    const candidates = normalizedPath === ""
+        ? ["index.html"]
+        : normalizedPath.endsWith("/")
+            ? [`${normalizedPath}index.html`]
+            : normalizedPath.includes(".")
+                ? [normalizedPath]
+                : [`${normalizedPath}/index.html`, normalizedPath];
+
+    for (const relativePath of candidates) {
+        const filePath = `${clientDistDir}/${relativePath}`;
+        if (!existsSync(filePath)) {
+            continue;
+        }
+
+        const data = await fs.readFile(filePath);
+        return new Response(data, {
+            headers: {
+                "content-type": getContentType(filePath),
+                "cache-control": relativePath.endsWith(".html")
+                    ? "no-cache"
+                    : "public, max-age=31536000, immutable",
+            },
+        });
+    }
+
+    return null;
+}
 
 process.on("uncaughtException", async (err) => {
     console.error(err);
@@ -213,6 +323,17 @@ app.post("/api/report_error", rateLimitMiddleware(5, 60 * 1000), async (c) => {
     return c.json({ success: true }, 200);
 });
 
+app.get("/health", (c) => {
+    return c.text("OK");
+});
+
+if (isProduction) {
+    app.get("*", async (c) => {
+        const response = await serveClientAsset(c.req.path);
+        return response ?? c.notFound();
+    });
+}
+
 // reset player count to 0 if region seems to be down
 setInterval(() => {
     for (const regionId in server.regions) {
@@ -228,7 +349,8 @@ setInterval(() => {
 
 const honoServer = serve({
     fetch: app.fetch,
-    port: Config.apiServer.port,
+    port: listenPort,
+    hostname: Config.apiServer.host,
 });
 injectWebSocket(honoServer);
 
@@ -244,5 +366,5 @@ new Cron("0 0 * * *", async () => {
 });
 
 server.logger.info(`Survev API Server v${pkgJson.version} - GIT ${GIT_VERSION}`);
-server.logger.info(`Listening on ${Config.apiServer.host}:${Config.apiServer.port}`);
+server.logger.info(`Listening on ${Config.apiServer.host}:${listenPort}`);
 server.logger.info("Press Ctrl+C to exit.");

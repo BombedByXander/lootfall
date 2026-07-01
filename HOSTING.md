@@ -263,6 +263,17 @@ sudo systemctl enable --now survev-api
 
 If you've done everything correctly, you should be able to access the server at `http://youriphere` (ex: `http://1.1.1.1`).
 
+### Railway
+
+For a Railway web service, use:
+
+* **Build command:** `pnpm build`
+* **Start command:** `pnpm start`
+
+The API process now listens on Railway's `PORT` and serves the built client from `client/dist` in production, so the browser can load the UI and the API from the same public service.
+
+If you want a full multiplayer deployment, run the game server as a second Railway service with `pnpm start:game` and point one of your regions at that service's public address.
+
 ### Bot setup (optional)
 
 Create a systemd unit file for the Bot

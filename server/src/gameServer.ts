@@ -153,6 +153,7 @@ class GameServer {
 }
 
 const server = new GameServer();
+const listenPort = Number(process.env.PORT ?? Config.gameServer.port);
 
 if (process.env.NODE_ENV !== "production") {
     server.manager.newGame(Config.modes[0]);
@@ -422,13 +423,13 @@ setInterval(() => {
     server.sendData();
 }, 20 * 1000);
 
-app.listen(Config.gameServer.host, Config.gameServer.port, 1, (socket) => {
+app.listen(Config.gameServer.host, listenPort, 1, (socket) => {
     if (!socket) {
-        throw new Error(`Port ${Config.gameServer.port} is already in use`);
+        throw new Error(`Port ${listenPort} is already in use`);
     }
     server.logger.info(`Survev Game Server v${pkgJson.version} - GIT ${GIT_VERSION}`);
     server.logger.info(
-        `Listening on ${Config.gameServer.host}:${Config.gameServer.port}`,
+        `Listening on ${Config.gameServer.host}:${listenPort}`,
     );
     server.logger.info("Press Ctrl+C to exit.");
 });
