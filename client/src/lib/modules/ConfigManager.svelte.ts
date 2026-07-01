@@ -1,7 +1,3 @@
-/**
- * Config Manager for Stats v2.
- */
-
 import { GameConfig } from "@/shared/gameConfig.ts";
 import loadout from "@/shared/utils/loadout.ts";
 import { util } from "@/shared/utils/util.ts";
@@ -159,7 +155,7 @@ export class ConfigManager {
 
     onModifiedListeners: Array<(key?: string) => void> = [];
 
-    async load(cb?: () => void) {
+    load(cb?: () => void) {
         const onLoaded = (configStr: string | null) => {
             let data = {};
             try {
